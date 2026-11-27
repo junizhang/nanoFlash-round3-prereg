@@ -1,0 +1,141 @@
+{
+  "preregistration_title": "Round-3 Streamlined 7-Slide (14-Condition + 7 Paired-Blank) Deconfounding Validation",
+  "created_utc": "2026-11-27T10:49:47.932979+00:00",
+  "status": "PRE-REGISTERED BEFORE WET-LAB EXECUTION (0 Round-3 labels used)",
+  "design_summary": {
+    "n_slides": 7,
+    "laser_points_per_slide": 2,
+    "paired_blanks_per_slide": 1,
+    "n_printed_conditions": 14,
+    "measurement_protocol": "FLS980 same-day measurement (<=2 h after printing), immediate within-slide paired blank subtraction (Printed - SameSlideBlank), mandatory lambda_ex = 350 nm (380/395 nm LP filter recommended; 370/390 nm optional), plus unprinted precursor-film control for fluorescent precursors (e.g., o-PDA).",
+    "objective_hit_rule": "Smooth newly formed CD-like emission band in paired-blank-subtracted spectrum with net peak intensity >= 1,000 counts (and >= 5x baseline RMS noise) above unprinted precursor-film control."
+  },
+  "training_data_lock": {
+    "nanoflash_clean_conditions_csv_sha256": "8c53231dde237749ddfa686a8dab39c3d260dcea2e263b65094a8894f9a9820a",
+    "kg_lomo_recipes_rdkit_csv_sha256": "8297648e91380c810cf88d71fefb81684ee86f175a03dae3170f24e7ff47de63",
+    "n_train_conditions": 374,
+    "n_train_hits": 58
+  },
+  "literature_prior_locks": {
+    "round10_frozen_2d_disjoint": {
+      "n_timed_recipes": 572,
+      "n_unique_2d_mols_timed": 203,
+      "n_unique_papers_timed": 413,
+      "mu_ar_tr": 0.4265035,
+      "sd_ar_tr": 0.455373,
+      "n_pu_pos_mols": 57,
+      "n_pu_total_mols": 223
+    },
+    "round123_ultrastrict_2d_disjoint": {
+      "n_timed_recipes": 518,
+      "n_unique_2d_mols_timed": 201,
+      "n_unique_papers_timed": 378,
+      "mu_ar_tr": 0.3680971,
+      "sd_ar_tr": 0.4389401,
+      "n_pu_pos_mols": 56,
+      "n_pu_total_mols": 221
+    }
+  },
+  "preregistered_hypotheses": {
+    "H1_Chemistry_Dominant": "If aromaticity reflects intrinsic millisecond carbonization chemistry rather than formulation solvent, LitArOnly2D* fixed gate will outperform SolventOnly (is_aqueous) on the 14 conditions (especially B1 vs C1-C4), and adding 3 new aqueous aromatics (C2, C3, C4) raises total aromatic CS from 2 to 5 (carbon-source Fisher P drops from 0.107 to 0.015 if 0/5 hit).",
+    "H2_Solvent_or_Moisture_Dominant": "Comparing B1 (anhydrous dry) vs B2 (anhydrous + post-spin Wet10) directly decouples casting solvent from surface film moisture. If B1 fails while B2 recovers ~600 nm emission and/or C1-C4 emit in EtOH/H2O+Wet10, film hydration / aqueous formulation is identified as the primary latent lever."
+  },
+  "output_lock": {
+    "predictions_csv": "Round3_Preregistered_Predictions_14cond.csv",
+    "predictions_csv_sha256": "b8d3fad031b6fbe6566b7095a7e9894b663f14163ebb2de8a45306b27e294d18",
+    "n_preregistered_conditions": 14
+  },
+  "slide_level_prediction_divergence": [
+    {
+      "slide_id": "A1",
+      "quadrant": "A_Aliph_Aq",
+      "carbon_source": "Citric acid",
+      "solvent_formulation": "Ethanol/Water (1:1)",
+      "humidification_protocol": "Wet10_same_day",
+      "ArFrac_C": 0.0,
+      "LitAr_r3strict": 0.6981712010980244,
+      "Mean_TabPFN_ChemGate": 0.205268,
+      "Mean_TabPFN_SolventOnly": 0.4038270115852356,
+      "Mean_GBDT_ChemGate": 0.21699649999999998,
+      "Mean_GBDT_SolventOnly": 0.4419285
+    },
+    {
+      "slide_id": "B1",
+      "quadrant": "B_Aliph_NonAq_Dry",
+      "carbon_source": "Citric acid",
+      "solvent_formulation": "Anhydrous Ethanol",
+      "humidification_protocol": "Dry_strict_N2",
+      "ArFrac_C": 0.0,
+      "LitAr_r3strict": 0.6981712010980244,
+      "Mean_TabPFN_ChemGate": 0.205268,
+      "Mean_TabPFN_SolventOnly": 0.0262449998408556,
+      "Mean_GBDT_ChemGate": 0.21699649999999998,
+      "Mean_GBDT_SolventOnly": 0.0158645
+    },
+    {
+      "slide_id": "B2",
+      "quadrant": "B_Aliph_NonAq_Wet10",
+      "carbon_source": "Citric acid",
+      "solvent_formulation": "Anhydrous Ethanol",
+      "humidification_protocol": "PostSpin_Wet10",
+      "ArFrac_C": 0.0,
+      "LitAr_r3strict": 0.6981712010980244,
+      "Mean_TabPFN_ChemGate": 0.205268,
+      "Mean_TabPFN_SolventOnly": 0.0262449998408556,
+      "Mean_GBDT_ChemGate": 0.21699649999999998,
+      "Mean_GBDT_SolventOnly": 0.0158645
+    },
+    {
+      "slide_id": "C1",
+      "quadrant": "C_Arom_Aq",
+      "carbon_source": "phloroglucinol",
+      "solvent_formulation": "Ethanol/Water (1:1)",
+      "humidification_protocol": "Wet10_same_day",
+      "ArFrac_C": 1.0,
+      "LitAr_r3strict": 0.19160561103665236,
+      "Mean_TabPFN_ChemGate": 0.015460000000000002,
+      "Mean_TabPFN_SolventOnly": 0.4038270115852356,
+      "Mean_GBDT_ChemGate": 0.0163435,
+      "Mean_GBDT_SolventOnly": 0.4419285
+    },
+    {
+      "slide_id": "C2",
+      "quadrant": "C_Arom_Aq",
+      "carbon_source": "Trimellitic acid",
+      "solvent_formulation": "Ethanol/Water (1:1)",
+      "humidification_protocol": "Wet10_same_day",
+      "ArFrac_C": 0.6667,
+      "LitAr_r3strict": 0.3362153711390499,
+      "Mean_TabPFN_ChemGate": 0.0476025,
+      "Mean_TabPFN_SolventOnly": 0.4038270115852356,
+      "Mean_GBDT_ChemGate": 0.0503225,
+      "Mean_GBDT_SolventOnly": 0.4419285
+    },
+    {
+      "slide_id": "C3",
+      "quadrant": "C_Arom_Aq",
+      "carbon_source": "Gallic acid",
+      "solvent_formulation": "Ethanol/Water (1:1)",
+      "humidification_protocol": "Wet10_same_day",
+      "ArFrac_C": 0.8571,
+      "LitAr_r3strict": 0.24709771812702933,
+      "Mean_TabPFN_ChemGate": 0.025712,
+      "Mean_TabPFN_SolventOnly": 0.4038270115852356,
+      "Mean_GBDT_ChemGate": 0.027181,
+      "Mean_GBDT_SolventOnly": 0.4419285
+    },
+    {
+      "slide_id": "C4",
+      "quadrant": "C_Arom_Aq",
+      "carbon_source": "o-Phenylenediamine",
+      "solvent_formulation": "Ethanol/Water (1:1)",
+      "humidification_protocol": "Wet10_same_day",
+      "ArFrac_C": 1.0,
+      "LitAr_r3strict": 0.19160561103665236,
+      "Mean_TabPFN_ChemGate": 0.015460000000000002,
+      "Mean_TabPFN_SolventOnly": 0.4038270115852356,
+      "Mean_GBDT_ChemGate": 0.0163435,
+      "Mean_GBDT_SolventOnly": 0.4419285
+    }
+  ]
+}
